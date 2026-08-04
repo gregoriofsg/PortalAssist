@@ -1,0 +1,77 @@
+
+@import url("../modules/m-menu-secondary.css");
+@import url("../modules/m-menu-privacy.css"); 
+@import url("../modules/m-social.css");
+
+.l-footer {
+    padding: 40px 0;
+}
+.l-footer__logo{
+    margin-bottom: 15px;
+}
+.l-footer__logo a{
+    margin-right: 25px;
+}
+address{
+    font-size: 12px;
+    letter-spacing: -0.01em;
+    color: #666666;
+}
+
+.puc-col-md-4,
+.puc-col-md-8,
+.m-qrcode-mobile  {
+    position: relative;
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+.m-qrcode {
+    display: none;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+.m-qrcode-mobile {
+    margin: 30px 0;
+}
+
+.m-qrcode img,
+.m-qrcode-mobile img {
+    -webkit-box-shadow: 3px 3px 11px 1px #efefef;
+    -moz-box-shadow: 3px 3px 11px 1px #efefef;
+    box-shadow: 3px 3px 11px 1px #efefef;
+    border-radius: 10px;
+}
+
+@media (min-width: 769px) {
+    .puc-col-md-4 {
+        flex: 0 0 33.333333%;
+        max-width: 33.333333%;
+    }
+
+    .puc-col-md-8 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    .m-qrcode {
+        display: block;
+    }
+
+    .m-qrcode-mobile {
+        display: none;
+    }
+}
+
+
+@media (max-width: 769px) {
+    address{
+        font-size: 16px;
+        letter-spacing: normal;
+        margin-top: 40px;
+        padding-top: 40px;
+        border-top: solid 1px#CCCCCC;
+    }
+}

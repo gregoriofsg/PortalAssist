@@ -1,0 +1,81 @@
+/* menu */
+.m-menu>ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.m-menu>ul>.menu-item {
+    margin-left: 28px;
+}
+
+.m-menu>ul>.menu-item>a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    font-family: "Gotham";
+    font-size: 16px;
+    font-weight: 400;
+    height: 80px;
+    color: #666;
+}
+
+.m-menu>ul>.menu-item>a:hover {
+    color: #0bbbef;
+    text-decoration: none;
+    letter-spacing: 0;
+    cursor: pointer;
+}
+
+.m-menu>ul>.menu-item>a:after {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    display: block;
+    content: "";
+    width: 0;
+    height: 6px;
+    background: #0bbbef;
+    transition: all 0.3s;
+}
+
+.m-menu>ul>.menu-item>a:hover:after,
+.m-menu>ul>.menu-item.--active>a:after {
+    width: 100%;
+    left: 0;
+}
+
+@media (max-width: 1200px) {
+    .m-menu {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        padding: 30px 25px;
+        background: #fff;
+        display: none;
+    }
+
+    .m-menu.--active {
+        display: block;
+    }
+
+    .m-menu>ul {
+        display: block;
+    }
+
+    .m-menu>ul>.menu-item {
+        margin-left: 0;
+        margin-bottom: 20px;
+    }
+    .m-menu>ul>.menu-item>a {
+        display: block;
+        height: auto;
+        color: #666;
+    }
+    .m-menu>ul>.menu-item>a:after {
+        display: none;
+    }
+}

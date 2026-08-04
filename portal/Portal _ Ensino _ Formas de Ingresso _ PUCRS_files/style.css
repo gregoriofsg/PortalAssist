@@ -1,0 +1,36 @@
+/*breadcrumb*/
+.m-breadcrumb {
+    display: flex;
+    align-items: center;
+    background: #eff2f4;
+    padding: 5px;
+}
+.m-breadcrumb__list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+}
+.m-breadcrumb__item {
+    font-weight: 400;
+    font-size: 12px;
+    margin-right: 8px;
+}
+.m-breadcrumb__item::after{
+    display: inline-block;
+    content: "";
+    width: 12px;
+    height: 12px;
+    vertical-align: middle;
+    background: url("../../../assets/images/icons/arrow-g.svg") no-repeat;
+    margin-left: 8px;
+
+}
+.m-breadcrumb__item:last-child::after{
+   display: none;
+}
+.m-breadcrumb__item a {
+    color: #005187;
+}

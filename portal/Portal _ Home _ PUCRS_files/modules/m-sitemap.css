@@ -1,0 +1,226 @@
+/*4.2 footer sitemap*/
+.m-sitemap {
+    background: var(--dark-blue);
+    padding: 80px 0 40px 0px;
+}
+
+.m-sitemap>.container>ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.m-sitemap h5 {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.m-sitemap p {
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 24px;
+}
+
+.m-sitemap>.container>ul>.menu-item {
+    width: calc(25% - 60px);
+    /* display: block; */
+    margin-right: 60px;
+}
+
+.m-sitemap>.container>ul>.menu-item:last-child {
+    margin-right: 0px;
+}
+
+.m-sitemap__menu {
+    display: none;
+}
+
+.m-sitemap__menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    margin-bottom: 50px;
+}
+
+.m-sitemap__menu ul li {
+    margin-bottom: 16px;
+}
+
+.m-sitemap__menu ul li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 500;
+    font-size: 14px;
+    color: #fff;
+    text-decoration: none;
+    position: relative;
+}
+
+.m-sitemap__menu ul li a:after {
+    display: block;
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: url("../../images/icons/arrow-white.svg") no-repeat;
+    transition: all .3s;
+}
+
+.m-sitemap__menu ul li a:before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.025rem;
+    background-color: white;
+    transform-origin: left;
+    transform: scale(0);
+    transition: 0.3s linear;
+    position: absolute;
+    bottom: 0;
+}
+
+.m-sitemap__menu ul li a:hover::before {
+    transform: scale(1);
+}
+
+.m-sitemap__menu ul li a:hover::after {
+    transform: translateX(3px);
+}
+
+.m-sitemap__menu .m-button {
+    width: 176px;
+    height: 72px;
+    color: #fff;
+    border: solid 1px #fff;
+    margin-top: 50px;
+    font-size: 12px;
+    align-items: flex-start;
+}
+
+.m-sitemap__menu .m-button:hover {
+    border: solid 1px #83d0f5;
+}
+
+.m-sitemap__menu .m-button:after {
+    background: url("../../images/icons/arrow-white.svg") no-repeat;
+}
+
+.m-sitemap__menu .m-button::before {
+    display: none;
+}
+
+.m-sitemap .m-link {
+    padding-top: 60px;
+    background: none;
+    border: none;
+    color: #83d0f5;
+    display: block;
+    margin: 0 auto;
+}
+
+.m-sitemap .m-link::after {
+    background: url("../../images/icons/arrow-down-light.svg") no-repeat;
+}
+
+.m-sitemap .m-link:hover::after {
+    transform: translateY(3px);
+}
+
+.m-sitemap .m-link::before {
+    display: none;
+}
+
+.m-sitemap .m-link--active::after {
+    background: url("../../images/icons/arrow-up.svg") no-repeat;
+}
+
+.m-sitemap .m-link--active:hover::after {
+    transform: translateY(-3px);
+}
+
+
+.m-sitemap__select {
+    width: 100%;
+    height: 48px;
+    padding: 0 30px 0 10px;
+    border: 1px solid #cccccc;
+    font-weight: 400;
+    font-size: 14px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    color: #666666;
+    margin-bottom: 30px;
+    background: #ffffff url("../../images/icons/arrow-down.svg") no-repeat center right 10px;
+    display: none;
+
+}
+
+@media (max-width: 1200px) {
+    .m-sitemap>.container>ul>.menu-item {
+        width: calc(50% - 60px);
+        margin-bottom: 40px;
+    }
+}
+
+@media (max-width: 576px) {
+    .m-sitemap {
+        padding: 40px 0;
+    }
+
+    .m-sitemap>.container {
+        display: block;
+    }
+
+    .m-sitemap>.container>ul {
+        display: block;
+        width: 100%;
+
+    }
+
+    .m-sitemap>.container>ul>li {
+        position: absolute;
+        z-index: -1;
+        visibility: hidden;
+        opacity: 0;
+        display: none;
+        transition: all 0.3s;
+    }
+
+    .m-sitemap>.container>ul>li.--active {
+        position: relative;
+        visibility: visible;
+        display: block;
+        opacity: 1;
+        z-index: auto;
+    }
+
+    .m-sitemap>.container>ul>.menu-item {
+        width: 100%;
+        margin-right: 0px;
+        margin-bottom: 0px;
+    }
+
+    .m-sitemap>.container>ul>.menu-item h5 {
+        display: none;
+    } 
+
+    .m-sitemap__menu {
+        display: block !important;
+    }
+
+    .m-sitemap .m-link {
+        display: none;
+    }
+
+    .m-sitemap__select {
+        display: block;
+    }
+}

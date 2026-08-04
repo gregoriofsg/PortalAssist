@@ -1,0 +1,52 @@
+.m-menu-burguer {
+    display: none;
+}
+@media (max-width: 1200px) {
+    .m-menu-burguer {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        top: 20px;
+        right: 20px;
+        z-index: 92;
+    }
+
+    .m-menu-burguer span {
+        position: relative;
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: #005187;
+        transition: all 0.5s ease;
+    }
+    .m-menu-burguer span:after,
+    .m-menu-burguer span:before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: 0;
+        background: #005187;
+        width: 24px;
+        height: 2px;
+       
+    }    
+    .m-menu-burguer span:before {
+        top: 16px;
+        transition: all 0.5s ease;
+    }
+
+    .m-menu-burguer.--active span {
+        transform: rotate(45deg);
+        top: 8px;
+    }
+    .m-menu-burguer.--active span:after {
+        left: -30px;
+        opacity: 0;
+    }
+    .m-menu-burguer.--active span:before {
+        top: 0;
+        transform: rotate(-95deg);
+    }
+}

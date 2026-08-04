@@ -1,0 +1,419 @@
+/* BotÃ£o principal */
+.m-buttons {
+    position: relative;
+    display: flex;
+}
+
+.m-buttons__dropdown {
+    position: relative;
+}
+
+.m-buttons__dropdown__list {
+    position: absolute;
+    display: none;
+    z-index: 99;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.m-buttons__dropdown.active .m-buttons__dropdown__list {
+    display: flex;
+}
+
+/* Azul 1 - Padrao */
+
+.m-buttons {
+    display: inline-flex;
+    justify-content: space-between;
+    width: 176px;
+    height: 80px;
+    background: #005187;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    z-index: 3;
+    padding: 16px 12px;
+    border: solid 1px #005187;
+    transition: all .3s;
+    cursor: pointer;
+}
+
+.m-buttons__dropdown .m-buttons__dropdown__list .m-buttons {
+    width: 100%;
+}
+
+
+.m-buttons:hover{
+    color:#fff;
+    text-decoration: none;
+    background: #003960;
+    border: solid 1px #003960;
+}
+
+.m-buttons:after {
+    display: block;
+    align-self: flex-end;
+    content: "";
+    min-width: 12px;
+    min-height: 12px;
+    background: url("../../../assets/images/icons/arrow-white.svg") no-repeat;
+    transition: transform .3s;
+    margin-bottom: 2px;
+    margin-left: 10px;
+}
+
+.m-buttons:hover::after {
+    transform: translateX(3px);
+}
+
+.m-buttons.is-dropdown::after {
+    transform: rotate(90deg);
+}
+
+.m-buttons.is-dropdown:hover::after {
+    transform: rotate(90deg) translateX(3px);
+}
+
+.m-buttons__dropdown.active .is-dropdown::after {
+    transform: rotate(270deg);
+}
+
+.m-buttons__dropdown.active .is-dropdown::after {
+    transform: rotate(270deg) translateX(3px);
+}
+
+
+/* Azul 2 */
+
+.m-buttons.azul2 {
+    background:  #002A3F;
+    border: solid 1px  #002A3F;
+}
+
+.m-buttons.azul2:hover {
+    background:  #001018;
+    border: solid 1px  #001018;
+}
+
+/* Azul 3 */
+
+.m-buttons.azul3 {
+    background:  #83D0F5;
+    border: solid 1px  #83D0F5;
+    color: #002A3F;
+}
+
+.m-buttons.azul3:hover {
+    background:  #5FC2F2;
+    border: solid 1px  #5FC2F2;
+}
+
+.m-buttons.azul3:after {
+    background: url("../../../assets/images/icons/arrow-dark-blue.svg") no-repeat;
+}
+
+/* Branco */
+
+.m-buttons.branco {
+    background:  #FFFFFF;
+    border: solid 1px  #FFFFFF;
+    color: #002A3F;
+}
+
+.m-buttons.branco:hover {
+    background:  #EBEBEB;
+    border: solid 1px  #EBEBEB;
+}
+
+.m-buttons.branco:after {
+    background: url("../../../assets/images/icons/arrow-dark-blue.svg") no-repeat;
+}
+
+/* outline */
+
+.m-buttons.outline {
+    background:  unset;
+}
+
+
+/* outline azul 11 */
+.m-buttons.azul1.outline {
+    color: #005187;
+}
+
+.m-buttons.azul1.outline:hover {
+    color: #003960;
+}
+
+.m-buttons.azul1.outline:after {
+    background: url("../../../assets/images/icons/arrow.svg") no-repeat;
+}
+
+.m-buttons.azul1.outline:hover::after {
+    background: url("../../../assets/images/icons/arrow-dark-blue.svg") no-repeat;
+}
+
+/* outline azul 2 */
+
+.m-buttons.azul2.outline {
+    color: #002A3F;
+}
+
+.m-buttons.azul2.outline:hover {
+    background: unset;
+    color: #001018;
+}
+
+.m-buttons.azul2.outline:after {
+    background: url("../../../assets/images/icons/arrow-dark-blue.svg") no-repeat;
+}
+
+.m-buttons.azul2.outline:hover::after {
+    background: url("../../../assets/images/icons/arrow-black.svg") no-repeat;
+}
+
+/* outline azul 3 */
+
+.m-buttons.azul3.outline {
+    color: #83D0F5;
+}
+
+.m-buttons.azul3.outline:hover {
+    background: unset;
+    color: #5FC2F2;
+}
+
+.m-buttons.azul3.outline:after {
+    background: url("../../../assets/images/icons/arrow-right.svg") no-repeat;
+}
+
+/* outline branco */
+
+.m-buttons.branco.outline {
+    color: #FFFFFF;
+}
+
+.m-buttons.branco.outline:hover {
+    background: unset;
+    color: #EBEBEB;
+}
+
+.m-buttons.branco.outline:after {
+    background: url("../../../assets/images/icons/arrow-white.svg") no-repeat;
+}
+
+/* ghost */
+
+.m-buttons.ghost {
+    background: unset;
+    border: unset;
+    padding: 0 0 4px 0;
+}
+
+.m-buttons.pequeno.ghost:before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.025rem;
+    background-color: var(--light-blue);
+    transform-origin: left;
+    transform: scale(0);
+    transition: 0.3s linear;
+    position: absolute;
+    bottom: 0;
+}
+.m-buttons.pequeno.ghost:hover::before {
+    transform: scale(1);
+}
+
+/* ghost azul 1 */
+
+.m-buttons.azul1.ghost {
+    color: #005187;
+}
+
+.m-buttons.azul1.ghost:hover {
+    color: #003960;
+}
+
+.m-buttons.azul1.ghost:after {
+    background: url("../../../assets/images/icons/arrow.svg") no-repeat;
+    margin-bottom: 4px;
+}
+
+/* ghost azul 2 */
+
+.m-buttons.azul2.ghost {
+    color: #002A3F;
+}
+
+.m-buttons.azul2.ghost:hover {
+    background: unset;
+    border: unset;
+    color: #001018;
+}
+
+.m-buttons.azul2.ghost:after {
+    background: url("../../../assets/images/icons/arrow-dark-blue.svg") no-repeat;
+}
+
+.m-buttons.azul2.ghost:hover::after {
+    background: url("../../../assets/images/icons/arrow-black.svg") no-repeat;
+}
+
+.m-buttons.pequeno.azul2.ghost:before {
+    background-color: #001018;
+}
+
+/* ghost azul 3 */
+
+.m-buttons.azul3.ghost {
+    color: #83D0F5;
+}
+
+.m-buttons.azul3.ghost:hover {
+    background: unset;
+    border: unset;
+    color: #5FC2F2;
+}
+
+.m-buttons.azul3.ghost:after {
+    background: url("../../../assets/images/icons/arrow-right.svg") no-repeat;
+}
+
+.m-buttons.pequeno.azul3.ghost:before {
+    background-color: #5FC2F2;
+}
+
+/* ghost branco */
+
+.m-buttons.branco.ghost {
+    color: #FFFFFF;
+}
+
+.m-buttons.branco.ghost:hover {
+    background: unset;
+    border: unset;
+    color: #EBEBEB;
+}
+
+.m-buttons.branco.ghost:after {
+    background: url("../../../assets/images/icons/arrow-white.svg") no-repeat;
+}
+
+.m-buttons.pequeno.branco.ghost:before {
+    background-color: #EBEBEB;
+}
+
+/* disabled */
+
+.m-buttons.disabled {
+    cursor: not-allowed; /* Mostra um cursor de "não permitido" */
+    opacity: 0.6; /* Torna o botão visualmente desabilitado */
+    background-color: #ccc !important; /* Cor de fundo cinza para indicar desativação */
+    border-color: #ccc !important;
+    color: #666 !important; /* Cor do texto mais apagada */
+    text-decoration: none; /* Remove sublinhado para manter estilo de botão */
+}
+
+.m-buttons.disabled:hover::after {
+    transform: unset !important;
+}
+
+.m-buttons.disabled::before {
+    content: none !important;
+}
+
+.m-buttons.disabled::after {
+    background: url("../../../assets/images/icons/arrow-gray.svg") no-repeat !important;
+}
+
+.m-buttons.outline.disabled {
+    background-color: unset !important;
+}
+
+.m-buttons.ghost.disabled {
+    background-color: unset !important;
+    border-color: unset !important;
+}
+
+.m-buttons.azul3.outline.disabled,
+.m-buttons.branco.outline.disabled,
+.m-buttons.azul3.ghost.disabled,
+.m-buttons.branco.ghost.disabled {
+    color: #FFFFFF !important; 
+}
+
+.m-buttons.azul3.outline.disabled::after,
+.m-buttons.branco.outline.disabled::after,
+.m-buttons.azul3.ghost.disabled::after,
+.m-buttons.branco.ghost.disabled::after {
+    background: url("../../../assets/images/icons/arrow-white.svg") no-repeat !important;
+}
+
+/* button pequeno */
+
+.m-buttons.pequeno {
+    height: unset;
+}
+
+/* button grande */
+
+.m-buttons.grande {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    height: 60px;
+    width: 100%;
+    text-align: center;
+    align-items: center;
+}
+
+.m-buttons.grande::after {
+    margin-bottom: 6px;
+}
+
+.m-buttons.grande.ghost {
+    width: fit-content;
+    height: unset;
+    display: flex;
+    align-content: center;
+    margin: auto;
+    flex-wrap: wrap;
+}
+
+.m-buttons.grande.ghost:before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.025rem;
+    background-color: var(--light-blue);
+    transform-origin: left;
+    transform: scale(0);
+    transition: 0.3s linear;
+    position: absolute;
+    bottom: 0;
+}
+.m-buttons.grande.ghost:hover::before {
+    transform: scale(1);
+}
+
+.m-buttons.grande.ghost.azul3:before {
+    background-color: #5FC2F2;
+}
+
+.m-buttons.grande.ghost.branco:before {
+    background-color: #EBEBEB;
+}
+
+.m-buttons.grande.ghost.azul1:before {
+    background-color: #005187;
+}
+
+.m-buttons.grande.ghost.azul2:before {
+    background-color: #002A3F;
+}
+
+

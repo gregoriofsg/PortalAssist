@@ -1,0 +1,61 @@
+/*topbar */
+@import url("../modules/m-lang.css");
+@import url("../modules/m-accessibility.css");
+@import url("../modules/m-profile-submenu.css");
+@import url("../modules/m-store.css");
+
+.m-topbar {
+    display: flex;
+    height: 32px;
+    background: #005187;
+}
+
+.m-topbar>.container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.m-topbar_group {
+    display: flex;
+    align-items: center;
+}
+
+.m-topbar a {
+    display: flex;
+    align-items: center;
+    font-family: "Gotham";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    color: #fff;
+}
+
+@media (max-width: 576px) {
+    .m-topbar>.container {
+        justify-content: flex-start;
+    }
+
+    .m-topbar .m-store span,
+    .m-topbar .m-profile span,
+    .m-topbar .m-pipe {
+        display: none;
+    }
+
+    .m-lang {
+        order: 1;
+    }
+
+    .m-accessibility {
+        order: 2;
+    }
+
+    .m-topbar_group {
+        order: 3;
+        margin-left: auto;
+    }
+
+    .m-topbar .m-profile {
+        margin: 0;
+    }
+}

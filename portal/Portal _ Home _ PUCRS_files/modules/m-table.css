@@ -1,0 +1,79 @@
+.m-table {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    margin-bottom: 80px;
+}
+
+.m-table .loader {
+    margin: 20px auto;
+}
+
+.m-table th,
+.m-table td {
+    padding: 5px;
+    margin: 0;
+    line-height: 1em;
+    border: solid 1px #ddd;
+    border-right: 0;
+    border-left: 0;
+}
+.m-table td a{color:var(--light-blue);}
+
+.m-table th {
+    padding: 10px 5px;
+    background-color: var(--light-blue);
+    color: #fff;
+}
+
+.m-table tr:last-child td {
+    border-bottom: none;
+}
+
+.m-table .m-link {
+    margin-bottom: 0 !important;
+    font-weight: bold;
+}
+
+.m-table .child-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EFF2F4;
+    width: 20px;
+    height: 20px;
+    border-radius: 100%;
+    color: var(--light-blue);
+}
+
+.m-table .active .child-toggle {
+    background-color: var(--light-blue);
+    color: #EFF2F4;
+}
+
+.m-table .child-toggle:hover {
+    text-decoration: unset;
+    background-color: var(--light-blue);
+    color: #EFF2F4;
+}
+
+.m-table .child {
+    display: none;
+}
+
+.m-table tr.active+.child {
+    display: table-row;
+}
+
+.m-table.striped tbody tr:nth-child(odd) {
+    background-color: #F2F2F2 !important;
+}
+
+.m-table.striped-alt > tbody > tr:not(.child):nth-child(4n+3) {
+    background-color: #F2F2F2 !important;
+}
+
+.m-table  table.striped tr:nth-child(odd) {
+    background-color: #F2F2F2 !important;
+}

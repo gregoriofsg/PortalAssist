@@ -1,0 +1,217 @@
+
+<!-- saved from url=(0061)https://tracking.apprubeus.com.br/page/customChannelFrame/177 -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link rel="stylesheet" href="./materialize.min.css">
+    <link href="./icon" rel="stylesheet">
+    <link rel="stylesheet" href="./intlTelInput.min.css">
+    <script type="text/javascript" src="./intlTelInput.min.js"></script>
+    <script type="text/javascript" src="./ActionsForm.min.js"></script>
+    <script type="text/javascript" src="./materialize.mod.min.js"></script>
+    <style>
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6b6b6b;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #8b8b8b;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #fff;
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+    </style>
+    <script>
+        var hostClient = '';
+        const RBSERVER = 'https://tracking.apprubeus.com.br/';
+        var channelObjectData = {
+            jsCookieHead: "",
+            jsCookieBody: ""
+        };
+
+        function receptor(msg) {
+            data = msg.data;
+            switch (data.type) {
+                case "CC":
+                    /* Custom Channel */
+                    obj = data.data;
+                    document.body.innerHTML += obj.body;
+                    document.head.innerHTML += obj.head;
+                    setAdvancedJsBody(obj.jsBody);
+                    setAdvancedJsHead(obj.jsHead);
+                    initCtaComponent();
+                    const actionsFormInterval = setInterval(() => {
+                        if (typeof ActionsForm != "undefined") {
+                            clearInterval(actionsFormInterval);
+                            ActionsForm.iniciaInputTel();
+                        }
+                    }, 300);
+                    break;
+                case "SD":
+                    break;
+                case "Pay":
+                    obj = data.data
+                    ActionsForm.setProcessData(obj);
+                    break;
+                case "LgpdStatus":
+                    obj = data.data;
+                    setAdvancedJsHead(obj.jsCookieHead);
+                    setAdvancedJsBody(obj.jsCookieBody);
+                    break;
+                case "getHostClientDown":
+                    hostClient = data.data;
+                    break;
+                case "TrackingEventDown":
+                    var index = msg.data.index
+                    if (msg.data.data.success) {
+                        callbackEventSuccessIFrame[index - 1](msg.data.data);
+                    } else {
+                        callbackEventErrorIFrame[index - 1](msg.data.data);
+                    }
+                    break;
+            }
+        }
+
+        msg = {
+            type: "CC"
+        };
+        msg.data = 177;
+        window.parent.postMessage(msg, "*");
+        window.parent.postMessage({
+            type: 'getHostClientUp'
+        });
+        window.addEventListener("message", receptor, false);
+
+        function setLibs(libs) {
+            setStyleHead(libs.materializeCss);
+            setStyleHead(libs.intlTelInputCss);
+            setStyleHead(libs.materialIcons);
+            setAdvancedJsHead(libs.intlTelInput);
+            setAdvancedJsHead(libs.utils);
+            setAdvancedJsHead(libs.materialize);
+            setAdvancedJsHead(libs.actionsForm);
+        }
+
+        function setStyleHead(stylesheet) {
+            const style = document.createElement('style');
+            style.textContent = stylesheet
+            document.head.appendChild(style);
+        }
+
+        function setAdvancedJsHead(AdvancedJsHead) {
+            if (typeof AdvancedJsHead === "string") {
+                document.head.appendChild(
+                    createScriptToAppend(
+                        AdvancedJsHead
+                    )
+                );
+            }
+        }
+
+        function setAdvancedJsBody(AdvancedJsBody) {
+            if (typeof AdvancedJsBody === "string") {
+                document.body.appendChild(
+                    createScriptToAppend(
+                        AdvancedJsBody
+                    )
+                );
+            }
+        }
+
+        function createScriptToAppend(script) {
+            var scriptAdvancedJS = document.createElement("script");
+            scriptAdvancedJS.text = script;
+            return scriptAdvancedJS;
+        }
+
+        function initCtaComponent() {
+            var list = document.querySelectorAll('div[name="cta"]');
+            if (list.length > 0) {
+                for (const key in list) {
+                    if (list.hasOwnProperty(key)) {
+                        const element = list[key];
+                        const scriptText = element.getAttribute('cta-script');
+                        element.setAttribute('cta-script', '');
+                        scriptNode = false;
+                        if (scriptText != "") {
+                            scriptNode = createScriptNode(scriptText);
+                        }
+                        if (scriptNode) {
+                            element.appendChild(scriptNode);
+                        }
+                    }
+                }
+            }
+        }
+
+        function createScriptNode(scriptText) {
+            var script = document.createElement("script");
+            var atributes = getAttributeInString(scriptText);
+            if (atributes) {
+                atributes.forEach(function(attr) {
+                    script.setAttribute(attr.key, attr.value);
+                });
+                script.setAttribute('defer', '');
+                return script;
+            } else {
+                return false;
+            }
+        }
+
+        function getAttributeInString(string) {
+            var atributes = string.match(/(\S+)=(?:(['"])([\s\S]*?)\2|([^\s>]+))/igm);
+            var attrs = []
+            if (atributes.length > 0) {
+                atributes.forEach(function(item) {
+                    item = item.split("='");
+                    item[1] = item[1].split("'")[0];
+                    attrs.push({
+                        key: item[0],
+                        value: item[1]
+                    });
+                });
+                return attrs;
+            } else {
+                return false;
+            }
+        }
+
+        var callbackEventSuccessIFrame = [];
+        var callbackEventErrorIFrame = [];
+
+        var RBTracking = (() => {
+            var sendUp = function(msg, type, index = null) {
+                var data = {
+                    type: type,
+                    data: msg,
+                    index: index
+                };
+                window.parent.postMessage(data, "*");
+            };
+
+            var defaultCallback = function(response) {
+                return response;
+            };
+
+            var frameSendEvent = function(data, callbackSuccess, callbackError) {
+                var index = callbackEventSuccessIFrame.push(callbackSuccess || defaultCallback);
+                callbackEventErrorIFrame.push(callbackError || defaultCallback);
+                sendUp(data, "TrackingEventUp", index);
+            };
+
+            return {
+                sendEvent: frameSendEvent,
+                getHostClient: () => hostClient
+            };
+        })();
+    </script>
+</head>
+
+<body>
+
+
+</body></html>

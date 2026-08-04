@@ -1,0 +1,51 @@
+/*56. Abas */
+.m-tab {
+    margin-bottom: 40px;
+    margin-top: 40px;
+}
+.m-tab__list {
+    display: flex;
+    list-style: none;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    border-bottom: solid 1px #005187;
+}
+.m-tab__list__item a {
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    height: 52px;
+    font-size: 16px;
+    color: #005187;
+    transition: all 0.3s;
+    text-decoration: none;
+}
+.m-tab__list__item.--active a,
+.m-tab__list__item a:hover {
+    background: #005187;
+    color: #fff;
+}
+.m-tab__content {  
+    width: 100%;
+    height: 0;
+    opacity: 0;
+    display: none;
+    visibility: hidden;
+    transition: opacity 0.3s;
+}
+
+.m-tab__content.--active {
+    padding: 40px 0;  
+    height: auto;
+    opacity: 1;
+    display: block;
+    visibility: visible;
+}
+
+@media (max-width: 576px) {
+    .m-tab__list {
+       flex-direction: column;
+    }
+}
+

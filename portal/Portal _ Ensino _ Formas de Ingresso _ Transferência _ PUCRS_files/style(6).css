@@ -1,0 +1,421 @@
+.m-faq.is-style-dark {
+    background-color: #005187;
+    color: white;
+}
+
+.m-faq.is-style-light {
+    background: #eff2f4;
+}
+
+.m-faq.is-style-dark h1 {
+    color: white;
+}
+.m-faq p {
+    color: #002a3f;
+}
+
+.m-faq.m-faq.is-style-dark .m-faq__content a {
+    color: white;
+}
+
+.m-faq.m-faq.is-style-dark .m-faq__content a:hover {
+    text-decoration: underline;
+}
+.m-faq.m-faq.is-style-dark .m-faq__content .m-link {
+    color: #83D0F5;
+}
+.m-faq.m-faq.is-style-dark .m-faq__content .m-link:hover {
+    text-decoration: unset;
+}
+
+.m-faq.m-faq.is-style-dark p {
+    color: white;
+}
+.m-faq {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    overflow: hidden;
+}
+.m-faq--light {
+    background: none;
+    margin-bottom: 0;
+}
+.m-faq h2 {
+    font-size: 40px;
+    margin-bottom: 50px;
+}
+.m-faq__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.m-faq__content {
+    visibility: hidden;
+    height: 0;
+    display: none;
+    opacity: 0;
+    transition: all 0.5s;
+}
+.m-faq__content h3 {
+    font-weight: 500;
+    font-size: 20px; 
+    color: #002a3f;
+}
+
+.m-faq__content p > a {
+    display: inline-block;
+    align-items: center;
+    font-size: unset!important;
+    font-style: normal;
+    font-weight: normal;
+    color: var(--light-blue);
+    cursor: pointer;
+    position: relative;
+}
+
+.faq__text a:hover {
+  text-decoration: none;
+  color: var(--light-blue);
+}
+.faq__text a:before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 0.025rem;
+    background-color: var(--light-blue);
+    transform-origin: left;
+    transform: scale(0);
+    transition: 0.3s linear;
+    position: absolute;
+    bottom: 0;
+}
+.faq__text a:hover::before {
+    transform: scale(1);
+}
+
+
+.m-faq.is-style-dark .m-faq__content h3 {
+    font-weight: 500;
+    font-size: 20px; 
+    color: white;
+}
+
+.m-faq__content .m-link{
+    /* margin-top: 30px; */
+    margin-bottom: 30px;
+}
+
+.m-faq.is-style-dark .m-faq__content .m-link{
+    /* margin-top: 30px; */
+    margin-bottom: 30px;
+    color: #83D0F5;
+}
+
+.m-faq.is-style-dark .m-faq__content .m-link::before{
+    background-color: #83D0F5;
+}
+
+.m-faq.is-style-dark .m-faq__content .m-link::after{
+    background: url("../../../assets/images/icons/arrow-light.svg") no-repeat;
+}
+
+.m-faq__content.--active {
+    visibility: visible;
+    height: auto;
+    display: block;
+    opacity: 1;
+}
+
+.m-faq__list li {
+    margin-bottom: 24px;
+}
+.m-faq__list li a {
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+    color: #666666;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.m-faq.is-style-dark .m-faq__list li a {
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+    color: #cccccc;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.m-faq.is-style-dark .m-faq__list li a:hover {
+    color: #83D0F5;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.m-faq.is-style-dark .m-faq__list li a::before {
+    display: block;
+    content: "";
+    width: 40px;
+    height: 15px;
+    background: url("../../../assets/images/icons/arrow-light.svg") no-repeat;
+    margin-right: 17px;
+    transition: all 0.3s;
+}
+
+.m-faq__list li a::before {
+    display: block;
+    content: "";
+    width: 40px;
+    height: 12px;
+    background: url("../../../assets/images/icons/arrow.svg") no-repeat;
+    margin-right: 17px;
+    transition: all 0.3s;
+}
+.m-faq__list li a:hover {
+    color: #005187;
+    font-weight: bold;
+    text-decoration: none;
+}
+.m-faq__list li a:hover::before {
+    transform: translateX(3px);
+}
+.m-faq__list li.--active a {
+    color: #005187;
+    font-weight: bold;
+    margin-left: 26px;
+}
+
+.m-faq.is-style-dark .m-faq__list li.--active a {
+    color: #83D0F5;
+    font-weight: bold;
+    margin-left: 26px;
+}
+
+.m-faq__list li.--active a::before {
+    margin-right: 0;
+    margin-left: 17px;
+    order: 2;
+}
+@media (max-width: 576px) {
+    .m-faq {
+        padding: 40px 0;
+        margin-bottom: 40px;
+    }
+    /* .m-faq__list {
+        display: none;
+    } */
+}
+
+/* acordion */
+.m-faq .m-accordion {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.m-faq .m-accordion__item {
+    border-bottom: solid 1px #cccccc;
+    margin-bottom: 24px;
+    cursor: pointer;
+}
+
+.m-faq.is-style-dark .m-accordion__item {
+    border-bottom: solid 1px var(--dark-blue);
+    margin-bottom: 24px;
+    cursor: pointer;
+}
+
+.m-faq .m-accordion__item:last-child {
+    border-bottom: unset;
+}
+
+.m-faq .m-accordion__item__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 20px;
+    font-weight: bold;
+    font-size: 20px;
+    color: #002a3f;
+}
+
+.m-faq .m-accordion__item__title span {
+    width: 95%;
+}
+
+.m-faq .m-accordion__item__title::after {
+    display: block;
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: url("../../../assets/images/icons/arrow.svg") no-repeat;
+    transform: rotate(90deg);
+    transition: all .3s;
+}
+
+.m-faq.is-style-dark .m-accordion__item__title::after {
+    display: block;
+    content: "";
+    width: 15px;
+    height: 15px;
+    background: url("../../../assets/images/icons/arrow-light.svg") no-repeat;
+    transform: rotate(90deg);
+    transition: all .3s;
+}
+
+.m-faq .m-accordion__item__content {
+    font-size: 16px;
+    color: #444444;
+    visibility: hidden;
+    display: none;
+    height: 0;
+    opacity: 0;
+    transition: all .3s;
+}
+
+/* Styles table */
+.m-faq .m-accordion__item__content
+table {
+    margin-bottom: 50px;
+    border: none;
+    width: 100%;
+}
+ .m-faq .m-accordion__item__content
+table thead th{
+    background-color: #002a3f;
+    color: white;
+    font-weight: bold;
+
+}
+
+.is-style-dark .m-faq .m-accordion__item__content table thead th {
+    background-color: white;
+    color: #002a3f;
+
+}
+ .m-faq .m-accordion__item__content
+table td{
+    border-top: unset !important;
+}
+ .m-faq .m-accordion__item__content
+table {
+    font-weight: normal;
+    margin-bottom: unset !important;
+}
+ .m-faq .m-accordion__item__content
+table th, .m-faq .m-accordion__item__content table thead, .m-faq .m-accordion__item__content table tfoot{
+    border: none !important;
+}
+ .m-faq .m-accordion__item__content
+table tbody tr td{
+    border: none !important;
+    border-bottom: solid 2px #002a3f !important;
+    padding: .5em;
+}
+ .m-faq .m-accordion__item__content
+table tfoot tr td {
+    border: none !important;
+    background-color: #002a3f;
+    color: white;
+    font-weight: bold;
+    padding: .5em;
+}
+
+.is-style-dark .m-faq .m-accordion__item__content table {
+    color: white;
+}
+
+
+.m-faq.is-style-dark .m-accordion__item__content {
+    font-size: 16px;
+    color: white;
+    visibility: hidden;
+    height: 0;
+    display: none;
+    opacity: 0;
+    transition: all .3s;
+}
+
+.m-faq .m-accordion__item__content p {
+    margin-bottom: 25px;
+}
+
+.m-faq .m-accordion__item.--active .m-accordion__item__title::after {
+    transform: rotate(-90deg);
+}
+.m-faq .m-accordion__item.--active > .m-accordion__item__content {
+   visibility: visible;
+   height: auto;
+   opacity: 1;
+   display: block;
+   cursor: default;
+}
+
+.m-faq .m-accordion__item__content h4 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.m-faq .m-accordion__item__content small {
+    font-size: 18px;
+    font-weight: 500;
+    background-color: #83D0F5;
+    padding: 3px;
+}
+
+.m-faq .table {
+    margin-bottom: 50px;
+}
+
+.m-faq .table .header {
+    background-color: #002a3f;
+    color: white;
+
+}
+
+.m-faq.m-faq.is-style-dark .table .header {
+    background-color: white;
+    color: #002a3f;
+
+}
+.m-faq.m-faq.is-style-dark .table .ate {
+    background-color: #83D0F5;
+    color: #002a3f;
+    
+}
+.m-faq .table .ate {
+    background-color: white;
+    padding-top: 5px;
+    padding-left: 10px;
+    padding-bottom: 5px;
+    font-weight: bold;
+}
+
+.m-faq .valor_mensalidade {
+    padding-left: 20px;
+}
+
+.m-faq .table #inscricoes_ate {
+    border-bottom: none;
+    padding-top: 15px;
+    padding-bottom: 0px;
+}
+
+.m-faq .table td{
+    padding-left: 0px;
+    padding-right: 0px;
+    border-top: unset;
+}
+
+.m-faq .table {
+    font-weight: 500;
+}
+
+.m-faq.m-faq.is-style-dark .table {
+    color: white;
+}
+
+.m-faq .table .border-group{
+    border-bottom: solid 2px ;
+}

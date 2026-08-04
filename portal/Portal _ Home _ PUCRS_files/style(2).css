@@ -1,0 +1,296 @@
+.m-destaque {
+    background-color: #EFF2F4;
+    padding: 20px 0;
+    margin: 60px 0;
+}
+
+.m-destaque.is-style-dark {
+    background-color: #005187;
+    color: #fff;
+}
+
+.m-destaque p {
+    margin-bottom: 0;
+}
+
+.m-destaque__content {
+    display: flex;
+    gap: 20px;
+}
+
+.m-destaque__content__carousel {
+    width: 65%;
+    border-left: 1px solid #CCCCCC;
+    padding-left: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.m-destaque .m-destaque__content__carousel__item {
+    margin-left: 10px;
+}
+
+.m-destaque-desk .m-destaque__content__carousel__item a,
+.m-destaque-mobile .m-destaque__content__carousel__item a {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    display: block;
+    color: #002A3F;
+    font-weight: 500;
+}
+
+.m-destaque.is-style-dark .m-destaque__content__carousel__item a {
+    color: #fff;
+}
+
+.m-destaque__content__text {
+    display: flex;
+    gap: 15px;
+}
+
+.m-destaque__content__text__icon img {
+    width: auto;
+    max-height: 58px;
+    object-fit: contain;
+    margin: auto 0;
+}
+
+.m-destaque__content__text__title p {
+    font-size: 20px;
+    font-weight: 500;
+    color: #002A3F;
+}
+
+.m-destaque.is-style-dark .m-destaque__content__text__title p {
+    color: #fff;
+}
+
+.m-destaque.is-style-dark .m-destaque__content__text svg path {
+    stroke: #fff;
+}
+
+.m-destaque.is-style-dark .m-destaque__content__text__title__links .m-link {
+    color: var(--white-blue);
+}
+
+.m-destaque.is-style-dark .m-destaque__content__text__title__links .m-link:hover {
+    color: var(--white-blue);
+}
+
+.m-destaque.is-style-dark .m-destaque__content__text__title__links .m-link:before {
+    background-color: var(--white-blue);
+}
+
+.m-destaque.is-style-dark .m-destaque__content__text__title__links .m-link:after {
+    background: url("../../../assets/images/icons/arrow-light.svg") no-repeat;
+}
+
+.m-destaque .m-link::after {
+    margin-top: 3px;
+    rotate: calc(90deg);
+}
+
+.m-destaque__content__text__title__links {
+    display: flex;
+    gap: 20px;
+    justify-content: flex-start;
+    margin-top: 10px;
+}
+
+.m-destaque-mobile {
+    display: none;
+}
+
+.m-destaque-mobile .m-destaque__content__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+}
+
+.m-destaque-mobile .m-destaque__content__carousel {
+    padding-left: 0;
+}
+
+.is-style-dark .m-destaque-mobile svg path {
+    stroke: #fff;
+}
+
+.m-destaque-mobile .m-destaque__content__carousel__item  {
+    width: 100%;
+}
+
+
+@media (max-width: 768px) {
+    .m-destaque .m-destaque__content__carousel__item {
+        margin-left: 0;
+    }
+
+    .m-destaque-desk {
+        display: none;
+    }
+
+    .m-destaque-mobile {
+        display: flex;
+    }
+
+    .m-destaque__content {
+        flex-wrap: wrap;
+    }
+
+    .m-destaque-mobile.m-destaque__content {
+        flex-wrap: nowrap;
+    }
+
+    .m-destaque .owl-nav {
+        display: none;
+    }
+
+    .m-destaque .m-destaque__content__carousel {
+        width: 80%;
+        border-left: unset;
+        
+    }
+
+    .m-destaque__content__text__icon img {
+        max-height: 38px;
+        margin-top: 10px;
+    }
+}
+
+
+/* owl */
+
+
+.m-destaque .owl-stage-outer {
+    /* overflow: visible; */
+}
+.m-destaque .owl-stage-outer:before {
+    content: "";
+    background:#fff;
+    position: absolute;
+    width: 100%;
+    height: calc(100% + 40px);
+    left: -100%;
+    margin-top: -20px;
+    margin-left: -10px;
+    top: 0;
+    z-index: 10;
+}
+.m-destaque .owl-nav {
+    position: absolute;
+    top: 50%;
+    margin-top: -22px;
+    width:100%;
+}
+.m-destaque .owl-nav .owl-prev,
+.m-destaque .owl-nav .owl-next {
+    position: absolute;
+    transition: all .3s;
+}
+.m-destaque .owl-nav .owl-prev.disabled,
+.m-destaque .owl-nav .owl-next.disabled {
+    display: none;
+}
+.m-destaque .owl-nav .owl-prev {
+    right: -57px;
+    transform: rotate(-180deg);
+}
+.m-destaque .owl-nav .owl-next {
+    right: -115px;
+}
+.m-destaque .owl-nav .owl-next:before,
+.m-destaque .owl-nav .owl-prev:before {
+    display: block;
+    content: "";
+    width: 46px;
+    height: 46px;
+    background: #fff url("../../../assets/images/icons/arrow-big.svg") no-repeat 14px 14px;
+    box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.12);
+    border-radius: 100%;
+    transition: all 0.3s;
+}
+.m-destaque .owl-nav .owl-next:hover:before,
+.m-destaque .owl-nav .owl-prev:hover:before {
+    background-color: #002a3f;
+    background-position-x: -36px;
+}
+.m-destaque .owl-nav .owl-next:before:hover,
+.m-destaque .owl-nav .owl-prev:before:hover {
+    background: var(--light-blue) url("../../../assets/images/icons/arrow-big-white.svg") no-repeat 14px 14px;
+
+}
+
+.m-destaque.is-style-dark .owl-nav .owl-next:before,
+.m-destaque.is-style-dark .owl-nav .owl-prev:before {
+    display: block;
+    content: "";
+    width: 46px;
+    height: 46px;
+    background: url("../../../assets/images/icons/arrow-big-dark.svg") no-repeat 14px 14px;
+    box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.12);
+    border-radius: 100%;
+    transition: all 0.3s;
+    border: 1px solid var(--white-blue);
+}
+.m-destaque.is-style-dark .owl-nav .owl-next:hover:before,
+.m-destaque.is-style-dark .owl-nav .owl-prev:hover:before {
+    background-color: white;
+    background-position-x: -36px;
+}
+
+
+
+.m-destaque .owl-dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 65px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.m-destaque .owl-dots .owl-dot span {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border: solid 1px #fff;
+    margin: 6px;
+    background: #cccccc;
+}
+.m-destaque .owl-dots .owl-dot.active span {
+    background: #0bbbef;
+    border-color: #0bbbef;
+}
+.m-destaque .owl-stage {
+    left: 0px;
+}
+
+@media (min-width: 768px) {
+    .m-destaque .owl-dots
+{
+    display: none;
+}
+}
+
+
+@media (max-width: 1200px) {
+
+    .m-destaque .owl-stage-outer {
+        overflow: hidden;
+    }
+    .m-destaque .owl-stage-outer:before {
+        display: none;
+    }
+    .m-destaque .owl-nav .owl-prev {
+        left: 0px;
+        transform: rotate(-180deg);
+    }
+    .m-destaque .owl-nav .owl-next {
+        right: 0px;
+    }
+    .m-destaque .owl-nav {
+        position: unset;
+    }
+}

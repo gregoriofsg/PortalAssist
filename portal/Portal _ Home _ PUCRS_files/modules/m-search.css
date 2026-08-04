@@ -1,0 +1,54 @@
+.m-search {
+    position: relative;
+}
+.m-search__input {
+    position: absolute;
+    top: -5px;
+    padding: 10px;
+    right: 0;
+    width: 0;
+    font-size: 14px;
+    border: solid 1px #cccccc;
+    transition: width 0.5s ease-in-out;
+    visibility: hidden;
+}
+.m-search__input:focus{
+    outline: none;
+}
+.m-search__submit {
+    position: relative;
+    border: none;
+    background: none;
+    pointer-events: none;
+}
+.m-search:hover .m-search__input {
+    visibility: visible;
+    width: 260px;
+}
+.m-search:hover .m-search__submit {
+    pointer-events: all;
+}
+
+@media (max-width: 1200px) {
+    .m-search {
+       margin-bottom: 30px;
+    }
+    .m-search__input {
+        position: static;
+        top: 0px;
+        padding: 10px;
+        right: auto;
+        width: 100%;
+        transition: none;
+        visibility: visible;
+    }
+    .m-search:hover .m-search__input {
+        width: 100%;
+    }
+    .m-search__submit {
+        position: absolute;
+        top:10px;
+        right: 10px;
+        pointer-events: all;
+    }
+}

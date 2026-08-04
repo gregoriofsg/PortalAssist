@@ -1,0 +1,223 @@
+.m-showcase {
+    margin-bottom: 80px;
+ }
+ .m-showcase__list{
+     padding: 0;
+ }
+ .m-showcase__item {
+     position: relative;
+     margin-right: 32px;
+     transition: all .3s ease;
+     overflow: hidden;
+ }
+ .m-showcase__item > img.u-object-cover {
+     position: absolute;
+     inset: 0;
+     z-index: 0;
+ }
+ .m-showcase__item a {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     /* width: 280px; */
+     height: 280px;
+     font-weight: 400;
+     font-size: 20px;
+     color: #ffffff;
+     position: relative;
+     z-index: 2;
+     text-align: center;
+     padding: 20px;
+ }
+
+ .m-showcase__item::before {
+     content: "";
+     background: var(--light-blue);
+     width:100%;
+     height: 100%;
+     mix-blend-mode: multiply;
+     position: absolute;
+     z-index: 1;
+     display: block;
+ }
+ 
+ .m-showcase__item a:hover {
+     text-decoration: none;
+ }
+ 
+ .m-showcase__item:hover{
+     transform: scale(1.05);
+ }
+
+ .m-showcase__list .slick-prev:before{
+    display: block;
+    content: "";
+    width: 56px;
+    height: 56px;
+    background: #fff url("../../../assets/images/icons/arrow-big.svg") no-repeat 17px center;
+    box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.12);
+    border-radius: 100%;
+    transition: all 0.3s;
+    transform: rotate(-180deg);
+    opacity: unset;
+ }
+
+ .m-showcase__list .slick-next:before {
+    display: block;
+    content: "";
+    width: 56px;
+    height: 56px;
+    background: #fff url("../../../assets/images/icons/arrow-big.svg") no-repeat 17px center;
+    box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.12);
+    border-radius: 100%;
+    transition: all 0.3s;
+    opacity: unset;
+ }
+
+ .m-showcase__list .slick-prev {
+    left: -75px;
+    z-index: 1;
+ }
+
+ .m-showcase__list .slick-next {
+    right: -40px;
+ }
+ 
+ .m-showcase__list .slick-prev:hover:before,
+ .m-showcase__list .slick-next:hover:before {
+     background-color: #002a3f;
+     background-position-x: -32px;
+ }
+
+ .m-showcase__list .slick-prev.slick-disabled:before, 
+ .m-showcase__list .slick-next.slick-disabled:before{
+    display: none;
+ }
+
+ .m-showcase .slick-track {
+    margin-left: unset;
+    margin-right: unset;
+ }
+
+ @media (min-width: 992px) {
+    .m-showcase .col-lg-3{
+        padding-left: 0px;
+    }
+ }
+
+ @media (max-width: 1200px) {
+     .m-showcase {
+         margin-bottom: 40px;
+      }
+     .m-showcase__list {
+         flex-direction: column;
+     }
+     .m-showcase__item {
+         margin-right: 0;
+         margin-bottom: 20px;
+     }
+     .m-showcase__item a {
+         width: 100%;
+         height: 128px;
+     }
+ }
+ 
+
+ .m-showcase .owl-stage-outer {
+    overflow: visible;
+}
+.m-showcase .owl-stage-outer:before {
+    content: "";
+    background:#fff;
+    position: absolute;
+    width: 100%;
+    height: calc(100% + 40px);
+    left: -100%;
+    margin-top: -20px;
+    margin-left: -10px;
+    top: 0;
+    z-index: 10;
+}
+.m-showcase .owl-nav {
+    position: absolute;
+    top: 50%;
+    margin-top: -30px;
+    width:100%;
+}
+.m-showcase .owl-nav .owl-prev,
+.m-showcase .owl-nav .owl-next {
+    position: absolute;
+    transition: all .3s;
+}
+.m-showcase .owl-nav .owl-prev.disabled,
+.m-showcase .owl-nav .owl-next.disabled {
+    display: none;
+}
+.m-showcase .owl-nav .owl-prev {
+    left: -76px;
+    transform: rotate(-180deg);
+}
+.m-showcase .owl-nav .owl-next {
+    right: -76px;
+}
+.m-showcase .owl-nav .owl-next:before,
+.m-showcase .owl-nav .owl-prev:before {
+    display: block;
+    content: "";
+    width: 56px;
+    height: 56px;
+    background: #fff url("../../../assets/images/icons/arrow-big.svg") no-repeat 17px center;
+    box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.12);
+    border-radius: 100%;
+    transition: all 0.3s;
+}
+.m-showcase .owl-nav .owl-next:hover:before,
+.m-showcase .owl-nav .owl-prev:hover:before {
+    background-color: #002a3f;
+    background-position-x: -32px;
+}
+.m-showcase .owl-nav .owl-next:before:hover,
+.m-showcase .owl-nav .owl-prev:before:hover {
+    background: var(--light-blue) url("../../../assets/images/icons/arrow-big-white.svg") no-repeat center center;
+
+}
+.m-showcase .owl-dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+.m-showcase .owl-dots .owl-dot span {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border: solid 1px #fff;
+    margin: 6px;
+    background: #cccccc;
+}
+.m-showcase .owl-dots .owl-dot.active span {
+    background: #0bbbef;
+    border-color: #0bbbef;
+}
+.m-showcase .owl-stage {
+    left: 0px;
+}
+
+@media (max-width: 1200px) {
+
+    .m-showcase .owl-stage-outer {
+        overflow: hidden;
+    }
+    .m-showcase .owl-stage-outer:before {
+        display: none;
+    }
+    .m-showcase .owl-nav .owl-prev {
+        left: 0px;
+        transform: rotate(-180deg);
+    }
+    .m-showcase .owl-nav .owl-next {
+        right: 0px;
+    }
+    .m-showcase .owl-stage {
+        left: -70px;
+    }
+}

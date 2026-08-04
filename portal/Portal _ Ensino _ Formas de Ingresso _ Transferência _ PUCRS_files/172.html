@@ -1,0 +1,287 @@
+
+<!-- saved from url=(0061)https://tracking.apprubeus.com.br/page/customChannelFrame/172 -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link rel="stylesheet" href="./materialize.min.css">
+    <link href="./icon" rel="stylesheet">
+    <link rel="stylesheet" href="./intlTelInput.min.css">
+    <script async="" src="./insight.old.min.js"></script><script src="./393401141664509" async=""></script><script src="./1423626991136992" async=""></script><script src="./1007147134056164" async=""></script><script src="./1058244861536595" async=""></script><script async="" src="./fbevents.js"></script><script type="text/javascript" async="" src="./insight.min.js"></script><script type="text/javascript" async="" src="./js"></script><script async="" src="./gtm.js"></script><script type="text/javascript" src="./intlTelInput.min.js"></script>
+    <script type="text/javascript" src="./ActionsForm.min.js"></script>
+    <script type="text/javascript" src="./materialize.mod.min.js"></script>
+    <style>
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6b6b6b;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #8b8b8b;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #fff;
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+    </style>
+    <script>
+        var hostClient = '';
+        const RBSERVER = 'https://tracking.apprubeus.com.br/';
+        var channelObjectData = {
+            jsCookieHead: "",
+            jsCookieBody: ""
+        };
+
+        function receptor(msg) {
+            data = msg.data;
+            switch (data.type) {
+                case "CC":
+                    /* Custom Channel */
+                    obj = data.data;
+                    document.body.innerHTML += obj.body;
+                    document.head.innerHTML += obj.head;
+                    setAdvancedJsBody(obj.jsBody);
+                    setAdvancedJsHead(obj.jsHead);
+                    initCtaComponent();
+                    const actionsFormInterval = setInterval(() => {
+                        if (typeof ActionsForm != "undefined") {
+                            clearInterval(actionsFormInterval);
+                            ActionsForm.iniciaInputTel();
+                        }
+                    }, 300);
+                    break;
+                case "SD":
+                    break;
+                case "Pay":
+                    obj = data.data
+                    ActionsForm.setProcessData(obj);
+                    break;
+                case "LgpdStatus":
+                    obj = data.data;
+                    setAdvancedJsHead(obj.jsCookieHead);
+                    setAdvancedJsBody(obj.jsCookieBody);
+                    break;
+                case "getHostClientDown":
+                    hostClient = data.data;
+                    break;
+                case "TrackingEventDown":
+                    var index = msg.data.index
+                    if (msg.data.data.success) {
+                        callbackEventSuccessIFrame[index - 1](msg.data.data);
+                    } else {
+                        callbackEventErrorIFrame[index - 1](msg.data.data);
+                    }
+                    break;
+            }
+        }
+
+        msg = {
+            type: "CC"
+        };
+        msg.data = 172;
+        window.parent.postMessage(msg, "*");
+        window.parent.postMessage({
+            type: 'getHostClientUp'
+        });
+        window.addEventListener("message", receptor, false);
+
+        function setLibs(libs) {
+            setStyleHead(libs.materializeCss);
+            setStyleHead(libs.intlTelInputCss);
+            setStyleHead(libs.materialIcons);
+            setAdvancedJsHead(libs.intlTelInput);
+            setAdvancedJsHead(libs.utils);
+            setAdvancedJsHead(libs.materialize);
+            setAdvancedJsHead(libs.actionsForm);
+        }
+
+        function setStyleHead(stylesheet) {
+            const style = document.createElement('style');
+            style.textContent = stylesheet
+            document.head.appendChild(style);
+        }
+
+        function setAdvancedJsHead(AdvancedJsHead) {
+            if (typeof AdvancedJsHead === "string") {
+                document.head.appendChild(
+                    createScriptToAppend(
+                        AdvancedJsHead
+                    )
+                );
+            }
+        }
+
+        function setAdvancedJsBody(AdvancedJsBody) {
+            if (typeof AdvancedJsBody === "string") {
+                document.body.appendChild(
+                    createScriptToAppend(
+                        AdvancedJsBody
+                    )
+                );
+            }
+        }
+
+        function createScriptToAppend(script) {
+            var scriptAdvancedJS = document.createElement("script");
+            scriptAdvancedJS.text = script;
+            return scriptAdvancedJS;
+        }
+
+        function initCtaComponent() {
+            var list = document.querySelectorAll('div[name="cta"]');
+            if (list.length > 0) {
+                for (const key in list) {
+                    if (list.hasOwnProperty(key)) {
+                        const element = list[key];
+                        const scriptText = element.getAttribute('cta-script');
+                        element.setAttribute('cta-script', '');
+                        scriptNode = false;
+                        if (scriptText != "") {
+                            scriptNode = createScriptNode(scriptText);
+                        }
+                        if (scriptNode) {
+                            element.appendChild(scriptNode);
+                        }
+                    }
+                }
+            }
+        }
+
+        function createScriptNode(scriptText) {
+            var script = document.createElement("script");
+            var atributes = getAttributeInString(scriptText);
+            if (atributes) {
+                atributes.forEach(function(attr) {
+                    script.setAttribute(attr.key, attr.value);
+                });
+                script.setAttribute('defer', '');
+                return script;
+            } else {
+                return false;
+            }
+        }
+
+        function getAttributeInString(string) {
+            var atributes = string.match(/(\S+)=(?:(['"])([\s\S]*?)\2|([^\s>]+))/igm);
+            var attrs = []
+            if (atributes.length > 0) {
+                atributes.forEach(function(item) {
+                    item = item.split("='");
+                    item[1] = item[1].split("'")[0];
+                    attrs.push({
+                        key: item[0],
+                        value: item[1]
+                    });
+                });
+                return attrs;
+            } else {
+                return false;
+            }
+        }
+
+        var callbackEventSuccessIFrame = [];
+        var callbackEventErrorIFrame = [];
+
+        var RBTracking = (() => {
+            var sendUp = function(msg, type, index = null) {
+                var data = {
+                    type: type,
+                    data: msg,
+                    index: index
+                };
+                window.parent.postMessage(data, "*");
+            };
+
+            var defaultCallback = function(response) {
+                return response;
+            };
+
+            var frameSendEvent = function(data, callbackSuccess, callbackError) {
+                var index = callbackEventSuccessIFrame.push(callbackSuccess || defaultCallback);
+                callbackEventErrorIFrame.push(callbackError || defaultCallback);
+                sendUp(data, "TrackingEventUp", index);
+            };
+
+            return {
+                sendEvent: frameSendEvent,
+                getHostClient: () => hostClient
+            };
+        })();
+    </script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-W47JSZ6Q');</script><script type="text/javascript" async="" src="./f.txt"></script><script type="text/javascript" async="" src="./f(1).txt"></script></head>
+
+<body style="overflow: initial;"><div class="backdropRbFormContainer"><div class="preloader-wrapper big active"><div class="spinner-layer spinner-grey-only"><div class="circle-clipper left"><div class="circle"></div></div><div class="gap-patch"><div class="circle"></div></div><div class="circle-clipper right"><div class="circle"></div></div></div></div></div>
+
+
+<style>* { box-sizing: border-box; } body {margin: 0;}body{version:1;}.gjs-row{display:flex;justify-content:flex-start;align-items:stretch;flex-wrap:nowrap;padding:10px;}.gjs-cell{min-height:75px;flex-grow:1;flex-basis:100%;width:0px;}div[data-gjs-type|="video"]{height:350px;width:350px;max-width:100%;box-shadow:0 0 10px 0 #000000 inset;background:#e6dfdf;}label.rb-label-form, div.rb-label-form, span.rb-label-form{font-size:15px;color:#fff;}div[data-gjs-type="custom-code"]{min-height:20px;}div[data-gjs-type="custom-code"] *{max-width:100%;max-height:100%;}.rb-content-form{margin-top:10px;margin-bottom:10px;margin-left:0px !important;margin-right:0px !important;}input.rb-form-field-input, input.rb-form-field-input:not(.browser-default):focus:not([readonly]){line-height:42px;border-radius:3px;border:0;outline:none;background-color:#fff;max-width:calc(100% - 10px);-webkit-box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);-moz-box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);border-bottom:0px solid #f2f2f2;}input.rb-form-field-input{padding-left:5px;}select.rb-form-field-select, select.rb-form-field-select:not(.browser-default):focus:not([readonly]){display:initial;outline:none;border-radius:3px;background-color:#fff;max-width:calc(100% - 5px);-webkit-box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);-moz-box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);padding:5px;border:1px solid #f2f2f2;height:3rem;border-bottom:1px solid #f2f2f2;}div.col.rbFormContent{background-color:#10807f;padding:0px;}button.rbBtnNext{display:table;border-radius:0px;margin:0 auto;background-color:#305d5c;}button.rbBtnNext.rbWidth100{width:100%;float:none;}button.rbBtnNext.rbWidth50{width:45%;}span.col.rbWidth50{width:45%;}button.rbBtnNext:hover, button.rbBtnNext:focus{background-color:#305d5c;filter:brightness(0.9);}button.rbBtnPrevious{display:table;border-radius:0px;margin:0 auto;background-color:#808080;}button.rbBtnPrevious.rbWidth50{width:45%;}button.rbBtnPrevious:hover, button.rbBtnPrevious:focus{background-color:#808080;}div.row.rbActionsFormContainer{padding:15px 0px;margin-left:0px;margin-right:0px;margin-bottom:0px;}.row .col.rbFormBox{padding:15px;}.col.rbFormTitle{padding:10px;}.rbFormTitle > p{padding:0px 10px;text-align:center;color:#fff;font-weight:400;font-size:18px;}.col.rbFeedbackMessage{padding:30px 10px;}.rbFeedbackMessage > p{font-size:18px;color:#fff;font-weight:400;padding:0px 10px;text-align:center;}.row.rbDividerCounter{margin:0px;color:#fff;margin-bottom:0px;}.col.rbDividerFormContainer{padding:0px 0px;}.row .col.rbDividerSpan{padding:0px 3px;font-size:15px;font-weight:500;}.col.rbPadding10{padding:10px;}.rbFormEtapa.rbInvisibleForm{display:none;}button.rbAddNewLine.btn-flat{max-width:44px;margin-left:10px !important;margin-top:3px;display:flex;}button.rbAddNewLine.btn-flat:hover{background-color:rgba(159, 159, 159, 0.5);}button.rbAddNewLine.btn-flat > span{font-size:26px;color:#fff;}label.rb-label-form.col{padding:0px;}.row .rb-content-arrayForm.col{padding:0px !important;}span.validationMessage{padding:0px !important;color:#f44336;font-size:14px;}textarea.rb-form-field-input, textarea.rb-form-field-input:not(.browser-default):focus:not([readonly]){line-height:22px;border-radius:3px;padding:5px .75rem !important;border:0;outline:none;background-color:#fff;height:auto;max-width:calc(100% - 5px);-webkit-box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);-moz-box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);border-bottom:0px solid;}input.rb-form-field-input.invalidField, input.rb-form-field-input.invalidField:not(.browser-default):focus:not([readonly]){border:solid 1px #f44336;-webkit-box-shadow:0px 1px 5px 0px rgba(244, 67, 54, 0.75);-moz-box-shadow:0px 1px 5px 0px rgba(244, 67, 54, 0.75);box-shadow:0px 1px 5px 0px rgba(244, 67, 54, 0.75);border-bottom:solid 1px #f44336;}select.rb-form-field-select.invalidField, select.rb-form-field-select.invalidField:not(.browser-default):focus:not([readonly]){border:solid 1px #f44336;-webkit-box-shadow:0px 1px 5px 0px rgba(244, 67, 54, 0.75);-moz-box-shadow:0px 1px 5px 0px rgba(244, 67, 54, 0.75);box-shadow:0px 1px 5px 0px rgba(244, 67, 54, );border-bottom:solid 1px #f44336;}textarea.rb-form-field-input.invalidField, textarea.rb-form-field-input.invalidField:not(.browser-default):focus:not([readonly]){border:solid 1px #f44336;-webkit-box-shadow:0px 1px 5px 0px rgba(244, 67, 54, 0.75);-moz-box-shadow:0px 1px 5px 0px rgba(244, 67, 54, 0.75);box-shadow:0px 1px 5px 0px rgba(244, 67, 54, );border-bottom:solid 1px #f44336;}input.rb-form-field-input-radio[type="radio"]:checked+span:after, input.rb-form-field-input-radio[type="radio"].with-gap:checked+span:after{background-color:#fff;}input.rb-form-field-input-radio[type="radio"]:checked+span:after, input.rb-form-field-input-radio[type="radio"].with-gap+span:before, input.rb-form-field-input-radio[type="radio"].with-gap:checked+span:before, input.rb-form-field-input-radio[type="radio"].with-gap:checked+span:after{border:2px solid #fff;}span.rb-label-radio-options{font-size:15px;font-style:italic;color:#fff;padding:0px 12px;padding-left:28px !important;}input.rb-form-field-input-radio[type="radio"]:not(:checked), input.rb-form-field-input-radio[type="radio"]:checked{position:absolute;opacity:0;pointer-events:none;top:-1px;left:6px;}button.rbAddNewLine.rbMarginTop16{margin-top:16px;}label.rbRadioButtonContainer{position:relative;}.rbhelpMessengerDisabled > .rbHelpMessageIcon{display:initial;}.rbhelpMessengerDisabled > .rbhelpMessengerContent{display:none;}div#toast-container .rbToasterSuccess{color:#53b04d !important;}div#toast-container .rbToasterError{color:#f34225 !important;}div#toast-container{position:fixed;left:20px;bottom:20px;top:auto;max-width:300px;}.rbFormContainer{position:relative;}.backdropRbFormContainer{position:absolute;width:100%;height:100%;background-color:#eee;opacity:0.75;z-index:2;text-align:center;align-items:center;-webkit-align-items:center;-ms-flex-align:center;-webkit-align-content:center;-ms-flex-line-pack:center;align-content:center;display:none;}.backdropRbFormContainer.rbIsActive{display:flex;}.preloader-wrapper.big.active{margin:auto;background-color:transparent;}.rb-content-form.input-field input.rb-form-field-input, .rb-content-form.input-field input.rb-form-field-input:not(.browser-default):focus:not([readonly]){line-height:42px;border-radius:3px;border:0;outline:none;background-color:#fff;max-width:calc(100% - 15px);-webkit-box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);-moz-box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);padding-left:10px;border-bottom:0px solid;}.rb-content-form.input-field input.rb-form-field-input.invalidField, .rb-content-form.input-field input.rb-form-field-input.invalidField:not(.browser-default):focus:not([readonly]){border:solid 1px #f44336;-webkit-box-shadow:0px 1px 5px 0px rgba(244, 67, 54, 0.75);-moz-box-shadow:0px 1px 5px 0px rgba(244, 67, 54, 0.75);box-shadow:0px 1px 5px 0px rgba(244, 67, 54, 0.75);border-bottom:solid 1px #f44336;}.rb-content-form.input-field > label{font-size:15px;color:#fff;position:initial;top:initial;}.rb-content-form .autocomplete-content li img{display:none;}.rb-content-form.input-field input[type=text]:not(.browser-default):focus:not([readonly]){border-bottom:0;-webkit-box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);-moz-box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);}form.rbFormEtapa{undefined:undefined;}input.rb-form-field-input-dateHour, input.rb-form-field-input-dateHour:not(.browser-default):focus:not([readonly]){line-height:42px;border-radius:3px;border:0;outline:none;background-color:#fff;border-bottom:0px solid #f2f2f2;}input.rb-form-field-input-dateHour{-webkit-box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);-moz-box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);}input.rb-form-field-input-dateHour.invalidField, input.rb-form-field-input-dateHour.invalidField:not(.browser-default):focus:not([readonly]){border:solid 1px #f44336;-webkit-box-shadow:0px 1px 5px 0px rgba(244, 67, 54, 0.75);-moz-box-shadow:0px 1px 5px 0px rgba(244, 67, 54, 0.75);box-shadow:0px 1px 5px 0px rgba(244, 67, 54, 0.75);border-bottom:solid 1px #f44336;}.rb-content-form.input-field input.rb-form-field-input-dateHour, .rb-content-form.input-field input.rb-form-field-input-dateHour:not(.browser-default):focus:not([readonly]){line-height:42px;border-radius:3px;border:0;outline:none;background-color:#fff;-webkit-box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);-moz-box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);box-shadow:0px 1px 5px 0px rgba(0,0,0,0.75);padding-left:10px;border-bottom:0px solid;}.rb-content-form.input-field input.rb-form-field-input-dateHour.invalidField, .rb-content-form.input-field input.rb-form-field-input-dateHour.invalidField:not(.browser-default):focus:not([readonly]){border:solid 1px #f44336;-webkit-box-shadow:0px 1px 5px 0px rgba(244, 67, 54, 0.75);-moz-box-shadow:0px 1px 5px 0px rgba(244, 67, 54, 0.75);box-shadow:0px 1px 5px 0px rgba(244, 67, 54, 0.75);border-bottom:solid 1px #f44336;}[type="checkbox"].filled-in:not(:checked)+span.rb-checkbox-span:not(.lever):after{border:solid 2px #fff;top:3px;}[type="checkbox"].filled-in:checked+span:not(.lever):after{top:3px;}[type="checkbox"].filled-in:checked+span:not(.lever):before{top:2px;}.rb-lgpd-texts.s12{margin-right:8px;}.rb-lgpd-texts p{margin-bottom:8px;}[type="checkbox"]+span:not(.lever){min-height:25px;height:auto;}.disabled.btn-large{opacity:0.7;}.btn-large.disabled{opacity:0.7;}.btn-large:disabled{opacity:0.7;}.btn-large:disabled{opacity:0.7;}.btn-flat:disabled, .btn[disabled], .btn-large[disabled], .btn-small[disabled], .btn-floating[disabled], .btn-large[disabled], .btn-small[disabled], .btn-flat[disabled]{opacity:0.7;}p{margin-block-start:0em;margin-block-end:0em;margin-inline-start:0px;margin-inline-end:0px;}body{version:1;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}*{box-sizing:border-box;}body{margin:0;}#iqulj{overflow-wrap:break-word;max-width:100%;text-shadow:0 0 0 #000000;}#rbFormBox{padding:15px;}*{box-sizing:border-box;}body{margin:0;}.ilcu6{max-width:100%;background-color:#ffffff !important;padding:10px 10px 0 10px;}*{box-sizing:border-box;}body{margin:0;}.form-cell{margin:-10px 0 0 0;padding:0 30px 0 30px;}#iqulj{overflow-wrap:break-word;max-width:100%;display:block;color:#ffffff;font-size:18px;}.col.s12.rbFormTitle{padding:0 10px 0 10px;}.col.s12.rbPadding10{padding:0 0 0 0;}.rb-content-form.col.s12{margin:5px 0 5px 0;background-color:#ffffff !important;}.col.s12.rbFormContent{background-color:rgb(240, 240, 240) !important;}.rbLabelTextNome{background-color:rgba(0,0,0,0) !important;color:#808080 !important;font-family:Roboto, sans-serif !important;}.rbLabelTextEmail{color:#808080 !important;font-family:Roboto, sans-serif !important;}.rbLabelTextTelefoneprincipal{color:#808080 !important;font-family:Roboto, sans-serif !important;}.col.s12.rbBtnNext.rbWidth100.waves-effect.btn-large{font-family:Roboto, sans-serif !important;border-radius:0 0  0 0 !important;background-color:#002a3f !important;font-size:20px !important;font-weight:bold !important;}.rb-form-field-input.col.s12{border-radius:0 0  0  0 !important;background-color:#ffffff !important;box-shadow:0 0 5px 0 rgba(0,0,0,0);border:1px solid #cccccc;}.row.col.s12.rbActionsFormContainer{padding:10px 0 15px 0;}.col.s12.validationMessage{font-family:Roboto, sans-serif !important;}.rbBtnConclude{color:#ffffff !important;background-color:#002a3f !important;font-size:16px !important;font-weight:normal !important;}body{background-color:#f0f0f03 !important;}#ix8ld{padding:10px 10px 10px 10px;}#ipwad{padding:20px 30px 0 30px;}#isueb{width:auto;height:fit-content;margin:auto auto auto auto;min-height:auto;display:flex !important;padding:auto auto auto auto;}#iga0i{display:flex !important;padding:auto auto auto auto;margin:auto auto auto auto;}.rbFeedBackMessageEditClass{color:#0f0f0f !important;}#ibr9m{padding:0 10px 0 10px;}.rbLabelTextOfertadecurso{color:#808080 !important;font-family:Roboto, sans-serif !important;}#ipbfl{overflow-wrap:break-word;max-width:100%;}#igflt{overflow-wrap:break-word;max-width:100%;}#i53zo{overflow-wrap:break-word;max-width:100%;}#iaw77{overflow-wrap:break-word;max-width:100%;}#i3ohi{overflow-wrap:break-word;max-width:100%;}#icnco{overflow-wrap:break-word;max-width:100%;}#isz8g{overflow-wrap:break-word;max-width:100%;}#i2m6w{overflow-wrap:break-word;max-width:100%;}#ib4i3{overflow-wrap:break-word;max-width:100%;}#ix2ni{overflow-wrap:break-word;max-width:100%;}@media (max-width: 768px){.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row > div{flex-wrap:wrap;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}}@media (max-width: 766px){.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}.gjs-row{flex-wrap:wrap !important;}}</style><style>#rbBtnNext-2 {
+  display: none !important;
+}
+
+#ibr9m,#if64p  {
+  display: none;
+}
+ 
+#i5qih {
+	width: 100%;
+}
+
+#iwc18 {
+	width: 100%;
+	justify-content: center;
+}
+
+#iga0i {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+#rb-cta1719 {
+	width: max-content !important;
+}
+
+</style><style>@import url('https://fonts.googleapis.com/css?family=Roboto&display=swap');</style><div id="ix8ld" class="gjs-row"><div id="ipwad" class="gjs-cell"><div id="iqulj"><h4><span style="color:#444444"><span style="font-size:28px">TRANSFERÊNCIA PUCRS</span></span></h4>
+
+<h4><span style="color:#444444"><span style="font-size:14px"><span style="font-family:Roboto,sans-serif">&nbsp;</span></span><span style="font-family:Roboto,sans-serif"><span style="font-size:14px">Quer saber como funciona o processo de Transferência da PUCRS? Deixe seu contato para receber mais informações</span></span></span></h4>
+</div></div></div><div class="gjs-row ilcu6"><div id="ioc3o" class="gjs-cell form-cell"><rbformbox id="rbFormBox" class="gjs-cell rbFormBox"><div id="rbFormContainer" class="col s12 rbFormContainer"><form autocomplete="off" id="rbFormEtapa1" name="rbFormEtapa1" onsubmit="return false;" class="col s12 rbFormEtapa"><div id="rbFormContent" class="col s12 rbFormContent"><div class="col s12 rbFormTitle"><p class="rbFormTitleText" id="ipbfl">
+                                </p></div><div class="col s12 rbPadding10"><div class="rb-content-form col s12"><label class="rb-label-form"><span class="rbLabelTextNome" id="igflt">Nome completo *</span></label><input name="pessoa.nome" required="true" title="Prencha este campo" oninvalid="this.setCustomValidity(&#39;Prencha este campo&#39;)" oninput="this.setCustomValidity(&#39;&#39;)" onblur="ActionsForm.validationMessageControl(this,
+                      this.parentElement,this.parentElement.parentElement.parentElement.parentElement,
+                      &#39;undefined&#39;,&#39;1&#39;)" onkeyup="ActionsForm.validationMessageControl(this,
+                      this.parentElement,this.parentElement.parentElement.parentElement.parentElement,
+                      &#39;undefined&#39;,&#39;1&#39;)" onclick="ActionsForm.manageFieldRules(this, &#39;string,obrigatorio,max:255&#39;)" class="rb-form-field-input col s12" maxlength="255"><span name="validationMessage" class="col s12 validationMessage"></span></div><div class="rb-content-form col s12"><label class="rb-label-form"><span class="rbLabelTextEmail" id="i53zo">Email *</span></label><input name="pessoa.emailPrincipal" required="true" title="Prencha este campo" oninvalid="this.setCustomValidity(&#39;teste&#39;)" oninput="this.setCustomValidity(&#39;&#39;)" onblur="ActionsForm.validationMessageControl(this,
+                      this.parentElement,this.parentElement.parentElement.parentElement.parentElement,
+                      &#39;teste&#39;,&#39;1&#39;)" onkeyup="ActionsForm.setMailPattern(this, this.value); ActionsForm.validationMessageControl(this,
+                      this.parentElement,this.parentElement.parentElement.parentElement.parentElement,
+                      &#39;teste&#39;,&#39;1&#39;)" onclick="ActionsForm.manageFieldRules(this, &#39;string,obrigatorio,email&#39;)" class="rb-form-field-input col s12" placeholder="email@exemplo.com"><span name="validationMessage" class="col s12 validationMessage"></span></div><div class="rb-content-form col s12 display-column-rb"><label class="rb-label-form"><span class="rbLabelTextTelefoneprincipal" id="iaw77">Telefone *</span></label><div class="iti iti--allow-dropdown iti--show-flags"><div class="iti__country-container" style="left: 0px;"><button type="button" class="iti__selected-country" aria-expanded="false" aria-label="Selected country" aria-haspopup="true" aria-controls="iti-0__dropdown-content" role="combobox" title="Brazil: +55"><div class="iti__selected-country-primary"><div class="iti__flag iti__br"><span class="iti__a11y-text">Brazil +55</span></div><div class="iti__arrow" aria-hidden="true"></div></div></button></div><input telefone="1" name="pessoa.telefonePrincipal" required="true" title="Prencha este campo" oninvalid="this.setCustomValidity(&#39;Prencha este campo&#39;)" oninput="this.value = ActionsForm.setPhoneMask(this, this.value);this.setCustomValidity(&quot;&quot;)" onblur="ActionsForm.validationMessageControl(this,
+                      this.parentElement,this.parentElement.parentElement.parentElement.parentElement,
+                      &#39;undefined&#39;,&#39;1&#39;)" onkeyup="this.value = ActionsForm.setPhoneMask(this, this.value); ActionsForm.validationMessageControl(this,
+                      this.parentElement,this.parentElement.parentElement.parentElement.parentElement,
+                      &#39;undefined&#39;,&#39;1&#39;)" onclick="ActionsForm.manageFieldRules(this, &#39;string,obrigatorio,telefone&#39;)" class="rb-form-field-input col s12 iti__tel-input" data-intl-tel-input-id="0" onpaste="this.value = ActionsForm.setPhoneMask(this, this.value);this.setCustomValidity(&quot;&quot;)" placeholder="(11) 96123-4567" style="padding-left: 49.5px;"><input type="hidden" name="phone_full"><input type="hidden" name="country_code"></div><span name="validationMessage" class="col s12 validationMessage"></span></div><div class="rb-content-form col s12"><label class="rb-label-form"><span class="rbLabelTextOfertadecurso" id="i3ohi">Curso *</span></label><select name="evento.codOferta" required="true" title="Selecione uma opção" oninvalid="this.setCustomValidity(&#39;Selecione uma opção&#39;)" oninput="this.setCustomValidity(&#39;&#39;)" onchange="ActionsForm.searchOffersOptions(this.name, this.value); ActionsForm.validationMessageControl(this,
+                    this.parentElement,this.parentElement.parentElement.parentElement.parentElement,
+                    &#39;undefined&#39;,&#39;1&#39;)" class="rb-form-field-select col s12" isoffertype="true" offerfieldindex="1"><optgroup><option value="null" id="icnco">Selecione uma opção</option></optgroup><optgroup><option value="4286">ADMINISTRAÇÃO - LF ADMINISTRAÇÃO DE EMPRESAS-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4287">ADMINISTRAÇÃO - LF EM LIDERANÇA E GESTÃO DE PESSOAS-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4288">ADMINISTRAÇÃO - LF EM NEGÓCIOS INTERNACIONAIS-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4289">ADMINISTRAÇÃO - LF INOVAÇÃO E EMPREENDEDORISMO-BACHARELADO-MANHÃ</option></optgroup><optgroup><option value="4290">ADMINISTRAÇÃO - LF MARKETING-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4291">ARQUITETURA E URBANISMO-BACHARELADO-TARDE/NOITE</option></optgroup><optgroup><option value="4292">BIOMEDICINA-BACHARELADO-TARDE</option></optgroup><optgroup><option value="4293">CIÊNCIA DA COMPUTAÇÃO-BACHARELADO-MANHÃ/NOITE</option></optgroup><optgroup><option value="4294">CIÊNCIA DE DADOS E INTELIGÊNCIA ARTIFICIAL-BACHARELADO-MANHÃ/NOITE</option></optgroup><optgroup><option value="4295">CIÊNCIAS AERONÁUTICAS-BACHARELADO-MANHÃ/TARDE/NOITE</option></optgroup><optgroup><option value="4296">CIÊNCIAS BIOLÓGICAS-BACHARELADO-TARDE</option></optgroup><optgroup><option value="4297">CIÊNCIAS BIOLÓGICAS-LICENCIATURA-TARDE</option></optgroup><optgroup><option value="4298">CIÊNCIAS CONTÁBEIS - LF CONTROLADORIA E TRIBUTOS-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4299">CIÊNCIAS ECONÔMICAS - LF ECONOMIA-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4300">CIÊNCIAS ECONÔMICAS - LF FINANÇAS-BACHARELADO-MANHÃ</option></optgroup><optgroup><option value="4303">COMUNICAÇÃO EMPRESARIAL-TECNÓLOGO-NOITE</option></optgroup><optgroup><option value="4306">DIREITO-BACHARELADO-MANHÃ</option></optgroup><optgroup><option value="4001">DIREITO-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4032">EDUCAÇÃO FÍSICA-BACHARELADO-MANHÃ</option></optgroup><optgroup><option value="4031">EDUCAÇÃO FÍSICA-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4036">EDUCAÇÃO FÍSICA-LICENCIATURA-MANHÃ</option></optgroup><optgroup><option value="4308">EDUCAÇÃO FÍSICA-LICENCIATURA-NOITE</option></optgroup><optgroup><option value="4309">ENFERMAGEM-BACHARELADO-MANHÃ/TARDE</option></optgroup><optgroup><option value="4310">ENGENHARIA CIVIL-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4311">ENGENHARIA DE COMPUTAÇÃO-BACHARELADO-MANHÃ/NOITE</option></optgroup><optgroup><option value="4313">ENGENHARIA DE ENERGIAS RENOVÁVEIS-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4314">ENGENHARIA DE PRODUÇÃO-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4315">ENGENHARIA DE SOFTWARE-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4318">ENGENHARIA MECÂNICA-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4319">ENGENHARIA QUÍMICA-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4320">ESCRITA CRIATIVA-TECNÓLOGO-NOITE</option></optgroup><optgroup><option value="4322">FILOSOFIA-BACHARELADO-MANHÃ</option></optgroup><optgroup><option value="4323">FILOSOFIA-LICENCIATURA-MANHÃ</option></optgroup><optgroup><option value="4324">FILOSOFIA-LICENCIATURA-MANHÃ</option></optgroup><optgroup><option value="4326">FISIOTERAPIA-BACHARELADO-MANHÃ/TARDE</option></optgroup><optgroup><option value="4327">GASTRONOMIA-TECNÓLOGO-MANHÃ</option></optgroup><optgroup><option value="4328">GASTRONOMIA-TECNÓLOGO-NOITE</option></optgroup><optgroup><option value="4331">HISTÓRIA-BACHARELADO-MANHÃ</option></optgroup><optgroup><option value="4332">HISTÓRIA-BACHARELADO-TARDE</option></optgroup><optgroup><option value="4333">HISTÓRIA-LICENCIATURA-MANHÃ</option></optgroup><optgroup><option value="4018">JORNALISMO-BACHARELADO-MANHÃ</option></optgroup><optgroup><option value="4053">JORNALISMO-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4054">LETRAS - INGLÊS-LICENCIATURA-NOITE</option></optgroup><optgroup><option value="4007">LETRAS - PORTUGUÊS-LICENCIATURA-NOITE</option></optgroup><optgroup><option value="4028">MEDICINA-BACHARELADO-MANHÃ/TARDE/NOITE</option></optgroup><optgroup><option value="4013">NUTRIÇÃO-BACHARELADO-MANHÃ/TARDE/NOITE</option></optgroup><optgroup><option value="4000">ODONTOLOGIA-BACHARELADO-MANHÃ/TARDE/NOITE</option></optgroup><optgroup><option value="4048">PEDAGOGIA-LICENCIATURA-NOITE</option></optgroup><optgroup><option value="4015">PRODUÇÃO AUDIOVISUAL-TECNÓLOGO-MANHÃ</option></optgroup><optgroup><option value="4020">PSICOLOGIA-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4030">PSICOLOGIA-BACHARELADO-TARDE</option></optgroup><optgroup><option value="4050">PUBLICIDADE E PROPAGANDA-BACHARELADO-MANHÃ</option></optgroup><optgroup><option value="4049">PUBLICIDADE E PROPAGANDA-BACHARELADO-NOITE</option></optgroup><optgroup><option value="3991">RELAÇÕES INTERNACIONAIS-BACHARELADO-MANHÃ</option></optgroup><optgroup><option value="4019">SISTEMAS DE INFORMAÇÃO-BACHARELADO-NOITE</option></optgroup><optgroup><option value="4047">TEOLOGIA-BACHARELADO-MANHÃ</option></optgroup></select><span name="validationMessage" class="col s12 validationMessage"></span></div></div><div class="col s12 rbPadding10 rbLgpdContainer"></div></div><div id="rbActionsFormContainer" name="rbActionsFormContainer" class="row col s12 rbActionsFormContainer"><button id="rbBtnNext" name="rbBtnNext" type="button" ondblclick="ActionsForm.completeLastStep(2, this.parentElement.parentElement.parentElement,
+                &#39;https://api.whatsapp.com/send?phone=5532999999999&amp;text=Ol%C3%A1%2C%20estou%20com%20uma%20d%C3%BAvida&#39;, 0)" class="col s12 rbBtnNext rbWidth100 waves-effect btn-large" onclick="this.ondblclick()" disabled=""><span class="rbBtnConclude" id="isz8g">Concluir</span></button></div></form><form id="rbFormFeedbackMessage" onsubmit="return false;" class="col s12 rbFormEtapa rbInvisibleForm"><div id="rbFormContent-2" class="col s12 rbFormContent"><div class="col s12 rbFeedbackMessage"><p class="rbFeedBackMessageEditClass" id="i2m6w">Agradecemos seu interesse
+                                  </p></div></div><div id="rbActionsFormContainer-2" class="row col s12 rbActionsFormContainer"><button id="rbBtnNext-2" ondblclick="ActionsForm.returnToFirstStep(this.parentElement.parentElement.parentElement)" class="col s12 rbBtnNext rbWidth100 rbReturnToFirstStep waves-effect btn-large" onclick="this.ondblclick()"><span class="rbBtnNewInscription" id="ib4i3">Fazer nova inscrição</span></button></div></form><form id="rbFormPayment" onsubmit="return false;" class="col s12 rbFormEtapa rbInvisibleForm"><div id="rbFormContent-3" class="col s12"><iframe frameborder="0" border="0" height="100%" width="100%" src="./saved_resource.html" id="iframe-pagamento"></iframe></div><div id="rbActionsFormContainer-3" class="row col s12 rbActionsFormContainer"><button id="rbBtnNext-3" ondblclick="ActionsForm.returnToFirstStep(this.parentElement.parentElement.parentElement)" class="col s12 rbBtnNext rbWidth100 rbReturnToFirstStep waves-effect btn-large" onclick="this.ondblclick()"><span class="rbBtnNewInscription" id="ix2ni">Fazer nova inscrição</span></button></div></form></div></rbformbox></div></div><div id="ibr9m" class="gjs-row"><div id="iga0i" class="gjs-cell"><div cta-name="Ver cursos_Vestibular" cta-id="17" cta-preview="https://rubeusarquivos.apprbs.com.br/file/pucrs/Ctas/b33b55d305f75b73c202c68342818c89.png" cta-script="" name="cta" id="isueb"><script src="./script_cta_tracking.js" rb-cta="fd1e7b1a8de26ede3f1cbdf6270f25f0" localurl="https://crmpucrs.apprubeus.com.br/" defer=""></script><a id="rb-cta1719" style="box-sizing: border-box;padding: 6px 8px;color:#139796;font-weight: normal;font-size: 15px;outline: none;text-decoration: underline;border: none;min-height:17px;min-width:50px;width: fit-content;height: fit-content;display: table;padding: 8px 16px;" href="https://portal.pucrs.br/ensino/graduacao/" target="_blank" onclick="setDados(19, 1065);">
+            <div><p style="text-decoration: underline;margin:0"><span style="color: #173451; text-decoration: underline;"><strong><span style="font-family: arial, helvetica, sans-serif;">VER CURSOS</span></strong></span></p></div>
+        </a></div></div></div><script>setTimeout(()=>{
+ActionsForm.customCallback(() => {
+  document.getElementById("ibr9m").style.display = "block";
+ }); 
+}, 1000);</script>
+<script type="text/javascript" id="" charset="">!function(b,e,f,g,a,c,d){b.fbq||(a=b.fbq=function(){a.callMethod?a.callMethod.apply(a,arguments):a.queue.push(arguments)},b._fbq||(b._fbq=a),a.push=a,a.loaded=!0,a.version="2.0",a.queue=[],c=e.createElement(f),c.async=!0,c.src=g,d=e.getElementsByTagName(f)[0],d.parentNode.insertBefore(c,d))}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","1058244861536595");fbq("set","agent","tmgoogletagmanager","1058244861536595");fbq("track","PageView");</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1058244861536595&amp;ev=PageView&amp;noscript=1"></noscript>
+
+<script type="text/javascript" id="" charset="">!function(b,e,f,g,a,c,d){b.fbq||(a=b.fbq=function(){a.callMethod?a.callMethod.apply(a,arguments):a.queue.push(arguments)},b._fbq||(b._fbq=a),a.push=a,a.loaded=!0,a.version="2.0",a.queue=[],c=e.createElement(f),c.async=!0,c.src=g,d=e.getElementsByTagName(f)[0],d.parentNode.insertBefore(c,d))}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","1007147134056164");fbq("set","agent","tmgoogletagmanager","1007147134056164");fbq("track","PageView");</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1007147134056164&amp;ev=PageView&amp;noscript=1"></noscript>
+
+<script type="text/javascript" id="" charset="">!function(b,e,f,g,a,c,d){b.fbq||(a=b.fbq=function(){a.callMethod?a.callMethod.apply(a,arguments):a.queue.push(arguments)},b._fbq||(b._fbq=a),a.push=a,a.loaded=!0,a.version="2.0",a.queue=[],c=e.createElement(f),c.async=!0,c.src=g,d=e.getElementsByTagName(f)[0],d.parentNode.insertBefore(c,d))}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","1423626991136992");fbq("set","agent","tmgoogletagmanager","1423626991136992");fbq("track","PageView");</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1423626991136992&amp;ev=PageView&amp;noscript=1"></noscript>
+
+<script type="text/javascript" id="" charset="">!function(b,e,f,g,a,c,d){b.fbq||(a=b.fbq=function(){a.callMethod?a.callMethod.apply(a,arguments):a.queue.push(arguments)},b._fbq||(b._fbq=a),a.push=a,a.loaded=!0,a.version="2.0",a.queue=[],c=e.createElement(f),c.async=!0,c.src=g,d=e.getElementsByTagName(f)[0],d.parentNode.insertBefore(c,d))}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","393401141664509");fbq("set","agent","tmgoogletagmanager","393401141664509");fbq("track","PageView");</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=393401141664509&amp;ev=PageView&amp;noscript=1"></noscript>
+<script type="text/javascript" id="" charset="">var g_EC={email:'[name\x3d"pessoa.emailPrincipal"]',phone_number:'[name\x3d"pessoa.telefonePrincipal"]'};window.g_setupEC=Object.create(null);window.g_ECObj=Object.create(null);var g_countryCode="55";document.addEventListener("input",g_setup_ECObj);function g_setup_ECObj(a){a=a.target;for(i in g_EC)a.matches(g_EC[i])&&(g_setupEC["g_"+i]=a.value);g_save_toECObj()}
+function g_save_toECObj(){for(i in g_EC)if(g_setupEC["g_"+i]&&"email"===i&&g_validateMail(g_setupEC["g_"+i])&&(window.g_ECObj[i]=g_setupEC["g_"+i]),g_setupEC["g_"+i]&&"phone_number"===i){var a=g_validatePhone(g_setupEC["g_"+i]);a=a.includes("+")?a:a.includes(g_countryCode)?"+"+a:"+"+g_countryCode+a;11<=a.length&&15>=a.length?window.g_ECObj[i]=a:delete window.g_ECObj[i]}}function g_validateMail(a){return/\S+@\S+\.\S+/.test(a)}function g_validatePhone(a){return a.replace(/\D/g,"")}g_save_toECObj();</script></body></html>

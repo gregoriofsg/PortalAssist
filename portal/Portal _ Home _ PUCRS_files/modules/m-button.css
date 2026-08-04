@@ -1,0 +1,36 @@
+.m-button {
+    display: inline-flex;
+    justify-content: space-between;
+    width: 176px;
+    height: 80px;
+    background: var(--dark-blue);
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+    z-index: 3;
+    padding: 16px 12px;
+    border: solid 1px var(--dark-blue);
+    transition: all .3s;
+    cursor: pointer;
+}
+
+.m-button:after {
+    display: block;
+    align-self: flex-end;
+    content: "";
+    min-width: 12px;
+    min-height: 12px;
+    background: url("../../images/icons/arrow-white.svg") no-repeat;
+    transition: transform .3s;
+}
+
+.m-button:hover{
+    color:#fff;
+    text-decoration: none;
+    background: #0bbbef;
+    border: solid 1px #83d0f5;
+}
+
+.m-button:hover::after {
+    transform: translateX(3px);
+}
