@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { SearchModule } from './search/search.module';
 import { IndexerModule } from './indexer/indexer.module';
+import { SearchModule } from './search/search.module';
+import { LlmModule } from './llm/llm.module';
+import { AskModule } from './ask/ask.module';
 
 @Module({
   imports: [
@@ -10,8 +12,9 @@ import { IndexerModule } from './indexer/indexer.module';
     }),
 
     SearchModule,
-
     IndexerModule,
+    LlmModule,
+    AskModule,
   ],
 })
 export class AppModule {}

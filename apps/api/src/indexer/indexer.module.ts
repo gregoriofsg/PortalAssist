@@ -4,6 +4,7 @@ import { IndexerService } from './indexer.service';
 
 @Module({
   controllers: [IndexerController],
-  providers: [IndexerService]
+  providers: [IndexerService],
+  exports: [IndexerService],
 })
 export class IndexerModule {}

@@ -2,7 +2,6 @@ services:
 
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.17.3
-
     container_name: portalassist-elasticsearch
 
     environment:
@@ -15,6 +14,20 @@ services:
 
     volumes:
       - elasticsearch-data:/usr/share/elasticsearch/data
+
+    restart: unless-stopped
+
+  portal:
+    image: nginx:alpine
+    container_name: portalassist-portal
+
+    ports:
+      - "8005:80"
+
+    volumes:
+      - ./portal:/usr/share/nginx/html:ro
+
+    restart: unless-stopped
 
 volumes:
   elasticsearch-data:
